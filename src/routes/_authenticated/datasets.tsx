@@ -124,6 +124,26 @@ export function withFilteredRows(
   };
 }
 
+export function splitRegexMatches(text: string, pattern: string, matchCase = false): { text: string; match: boolean }[] {
+  let re: RegExp;
+  try {
+    re = new RegExp(pattern, matchCase ? "g" : "gi");
+  } catch {
+    return [{ text, match: false }];
+  }
+  const out: { text: string; match: boolean }[] = [];
+  let last = 0;
+  for (const m of text.matchAll(re)) {
+    const start = m.index ?? 0;
+    if (m[0] === "") continue;
+    if (start > last) out.push({ text: text.slice(last, start), match: false });
+    out.push({ text: m[0], match: true });
+    last = start + m[0].length;
+  }
+  if (last < text.length) out.push({ text: text.slice(last), match: false });
+  return out.length ? out : [{ text, match: false }];
+}
+
 function highlightMatch(text: string, query: string, matchCase = false, mode: FilterMode = "contains") {
   const q = query.trim();
   if (q === "" || text === "") return text || "—";
@@ -133,8 +153,7 @@ function highlightMatch(text: string, query: string, matchCase = false, mode: Fi
   if (mode === "excludes" || mode === "notequal" || mode === "notstarts" || mode === "notends" || mode === "notregex") return text;
   if (mode === "regex") {
     try {
-      const parts = text.split(new RegExp(`(${q})`, matchCase ? "g" : "gi"));
-      return parts.map((p, i) => (i % 2 === 1 && p !== "" ? mark(p, i) : p));
+      return splitRegexMatches(text, q, matchCase).map((seg, i) => (seg.match ? mark(seg.text, i) : seg.text));
     } catch {
       return text;
     }

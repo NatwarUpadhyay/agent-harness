@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StoredDataset } from "@/lib/data/datasets.functions";
-import { updateFilterHistory, withFilteredRows } from "./datasets";
+import { splitRegexMatches, updateFilterHistory, withFilteredRows } from "./datasets";
 
 const dataset: StoredDataset = {
   id: "dataset-1",
@@ -133,5 +133,17 @@ describe("filter history", () => {
 
   it("keeps only the five most recent filters", () => {
     expect(updateFilterHistory(["a", "b", "c", "d", "e"], "f")).toEqual(["f", "a", "b", "c", "d"]);
+  });
+});
+
+describe("pattern highlighting", () => {
+  it("does not duplicate text when the pattern has groups", () => {
+    const segs = splitRegexMatches("acme", "(acme|globex)");
+    expect(segs.map((s) => s.text).join("")).toBe("acme");
+    expect(segs).toEqual([{ text: "acme", match: true }]);
+  });
+
+  it("keeps surrounding text once with nested groups", () => {
+    expect(splitRegexMatches("id T-12 x", "T-(\\d+)").map((s) => s.text).join("")).toBe("id T-12 x");
   });
 });
