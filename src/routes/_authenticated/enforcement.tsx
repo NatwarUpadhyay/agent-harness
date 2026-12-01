@@ -107,6 +107,10 @@ export const Route = createFileRoute("/_authenticated/enforcement")({
     meta: [
       { title: "Spend Enforcement — Harness" },
       { name: "description", content: "Real-time budget breach enforcement and burn-rate anomaly detection across teams." },
+      { property: "og:title", content: "Spend Enforcement \u2014 Harness" },
+      { property: "og:description", content: "Real-time budget breach enforcement and burn-rate anomaly detection across teams." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: EnforcementView,

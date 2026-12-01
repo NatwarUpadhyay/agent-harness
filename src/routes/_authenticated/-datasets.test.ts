@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StoredDataset } from "@/lib/data/datasets.functions";
-import { splitRegexMatches, updateFilterHistory, withFilteredRows } from "./datasets";
+import { filterPatternError, splitRegexMatches, updateFilterHistory, withFilteredRows } from "./datasets";
 
 const dataset: StoredDataset = {
   id: "dataset-1",
@@ -21,6 +21,20 @@ const dataset: StoredDataset = {
 };
 
 describe("dataset preview filtering", () => {
+  it("rejects invalid patterns in both positive and negative filters and exports", () => {
+    expect(withFilteredRows(dataset, "[", false, "all", "regex").preview).toEqual([]);
+    expect(withFilteredRows(dataset, "[", false, "all", "notregex").preview).toEqual([]);
+  });
+
+  it("validates only nonempty pattern filters and accepts corrected patterns", () => {
+    expect(filterPatternError("[", "regex")).not.toBeNull();
+    expect(filterPatternError("[", "notregex")).not.toBeNull();
+    expect(filterPatternError("[", "contains")).toBeNull();
+    expect(filterPatternError("   ", "regex")).toBeNull();
+    expect(filterPatternError("^T-[13]$", "regex")).toBeNull();
+    expect(withFilteredRows(dataset, "^T-[13]$", false, "ticket", "regex").preview.map((r) => r.ticket)).toEqual(["T-1", "T-3"]);
+  });
+
   it("limits visible and exported rows to matches in the selected column", () => {
     const result = withFilteredRows(dataset, "error", false, "status");
 

@@ -18,7 +18,13 @@ const catColor: Record<string, string> = {
 };
 
 export const Route = createFileRoute("/_authenticated/policies")({
-  head: () => ({ meta: [{ title: "Policies — Harness" }] }),
+  head: () => ({ meta: [{ title: "Policies — Harness" },
+      { name: "description", content: "Manage policies in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Policies \u2014 Harness" },
+      { property: "og:description", content: "Manage policies in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: PoliciesPage,
 });
 

@@ -25,6 +25,10 @@ export const Route = createFileRoute("/_authenticated/projects")({
     meta: [
       { title: "Projects — Harness" },
       { name: "description", content: "Group agents, prompts, and evaluations by initiative." },
+      { property: "og:title", content: "Projects \u2014 Harness" },
+      { property: "og:description", content: "Group agents, prompts, and evaluations by initiative." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ProjectsPage,

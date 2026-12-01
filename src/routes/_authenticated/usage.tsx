@@ -71,7 +71,13 @@ const byModel = MODELS.map((m, i) => ({
 }));
 
 export const Route = createFileRoute("/_authenticated/usage")({
-  head: () => ({ meta: [{ title: "Usage & Cost — Harness" }] }),
+  head: () => ({ meta: [{ title: "Usage & Cost — Harness" },
+      { name: "description", content: "Manage usage & cost in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Usage & Cost \u2014 Harness" },
+      { property: "og:description", content: "Manage usage & cost in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: UsagePage,
 });
 

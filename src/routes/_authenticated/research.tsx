@@ -23,7 +23,13 @@ type SourceFilter = (typeof sources)[number];
 const BOOK_KEY = "harness.research.bookmarks";
 
 export const Route = createFileRoute("/_authenticated/research")({
-  head: () => ({ meta: [{ title: "Research — Harness" }] }),
+  head: () => ({ meta: [{ title: "Research — Harness" },
+      { name: "description", content: "Manage research in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Research \u2014 Harness" },
+      { property: "og:description", content: "Manage research in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: ResearchView,
 });
 

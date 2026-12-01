@@ -492,6 +492,10 @@ export const Route = createFileRoute("/_authenticated/optimizer")({
         content:
           "Advanced RAG and memory optimization suggestions surfaced from your live agent telemetry.",
       },
+      { property: "og:title", content: "Optimizer \u2014 Harness" },
+      { property: "og:description", content: "Advanced RAG and memory optimization suggestions surfaced from your live agent telemetry." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: OptimizerView,

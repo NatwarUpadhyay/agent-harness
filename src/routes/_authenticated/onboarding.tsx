@@ -63,7 +63,13 @@ function load(): State {
 function save(s: State) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch { /* ignore */ } }
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
-  head: () => ({ meta: [{ title: "Get started — Harness" }] }),
+  head: () => ({ meta: [{ title: "Get started — Harness" },
+      { name: "description", content: "Manage get started in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Get started \u2014 Harness" },
+      { property: "og:description", content: "Manage get started in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: OnboardingView,
 });
 

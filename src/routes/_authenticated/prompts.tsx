@@ -454,6 +454,12 @@ function NewPromptModal({
 }
 
 export const Route = createFileRoute("/_authenticated/prompts")({
-  head: () => ({ meta: [{ title: "Prompt library — Harness" }] }),
+  head: () => ({ meta: [{ title: "Prompt library — Harness" },
+      { name: "description", content: "Manage prompt library in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Prompt library \u2014 Harness" },
+      { property: "og:description", content: "Manage prompt library in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: PromptsView,
 });

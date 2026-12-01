@@ -7,7 +7,13 @@ import {
 import { Shield, Download, Search, Filter, CheckCircle2, XCircle, AlertTriangle } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/audit")({
-  head: () => ({ meta: [{ title: "Audit Log — Harness" }] }),
+  head: () => ({ meta: [{ title: "Audit Log — Harness" },
+      { name: "description", content: "Manage audit log in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Audit Log \u2014 Harness" },
+      { property: "og:description", content: "Manage audit log in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: AuditView,
 });
 

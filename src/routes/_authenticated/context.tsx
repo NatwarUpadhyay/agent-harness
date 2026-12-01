@@ -18,6 +18,10 @@ export const Route = createFileRoute("/_authenticated/context")({
     meta: [
       { title: "Context — Harness" },
       { name: "description", content: "Live context windows across every active agent." },
+      { property: "og:title", content: "Context \u2014 Harness" },
+      { property: "og:description", content: "Live context windows across every active agent." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ContextPage,

@@ -58,6 +58,8 @@ export const Route = createFileRoute("/_authenticated/planner")({
       { name: "description", content: "Decompose, schedule, run, and trace every multi-step agent task in your fleet." },
       { property: "og:title", content: "Planner — Harness" },
       { property: "og:description", content: "Decompose, schedule, and trace multi-step agent tasks." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PlannerPage,

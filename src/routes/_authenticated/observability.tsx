@@ -397,6 +397,12 @@ function WaterfallRow({ span, total }: { span: Span; total: number }) {
 }
 
 export const Route = createFileRoute("/_authenticated/observability")({
-  head: () => ({ meta: [{ title: "Observability — Harness" }] }),
+  head: () => ({ meta: [{ title: "Observability — Harness" },
+      { name: "description", content: "Manage observability in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Observability \u2014 Harness" },
+      { property: "og:description", content: "Manage observability in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: ObservabilityView,
 });

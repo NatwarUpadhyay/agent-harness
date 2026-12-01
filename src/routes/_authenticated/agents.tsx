@@ -223,6 +223,12 @@ function AgentsView() {
 }
 
 export const Route = createFileRoute("/_authenticated/agents")({
-  head: () => ({ meta: [{ title: "Agents — Harness" }] }),
+  head: () => ({ meta: [{ title: "Agents — Harness" },
+      { name: "description", content: "Manage agents in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Agents \u2014 Harness" },
+      { property: "og:description", content: "Manage agents in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: AgentsView,
 });

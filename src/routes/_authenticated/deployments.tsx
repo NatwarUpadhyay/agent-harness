@@ -17,7 +17,13 @@ const nextEnv: Record<string, "production" | "staging" | null> = {
 type Dep = (typeof SEED)[number];
 
 export const Route = createFileRoute("/_authenticated/deployments")({
-  head: () => ({ meta: [{ title: "Deployments — Harness" }] }),
+  head: () => ({ meta: [{ title: "Deployments — Harness" },
+      { name: "description", content: "Manage deployments in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Deployments \u2014 Harness" },
+      { property: "og:description", content: "Manage deployments in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: DeploymentsView,
 });
 

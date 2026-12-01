@@ -1,6 +1,6 @@
 # Next update
 
-- [x] Phase 110: "Doesn't end with" dataset filter mode — hides rows whose value ends with the filter text; case-sensitivity aware, column-scoped, remembered per dataset, and respected by every copy and export.
-- [x] Regression test for the new mode; README phase note and test counts updated (23 files / 178 tests).
-- [x] Run code check, regression tests, and build; verify in the signed-in preview.
-- [x] Commit and publish.
+- [x] Phase 114: invalid pattern feedback; prevent invalid negative patterns from exporting all rows.
+- [x] Update regression tests and README.
+- [x] Verify tests and signed-in preview (184 tests; invalid pattern and correction verified).
+- [ ] Save the update and request publishing after security checks.

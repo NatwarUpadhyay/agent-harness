@@ -56,7 +56,13 @@ const incidents = [
 ];
 
 export const Route = createFileRoute("/_authenticated/org")({
-  head: () => ({ meta: [{ title: "Control Room — Harness" }] }),
+  head: () => ({ meta: [{ title: "Control Room — Harness" },
+      { name: "description", content: "Manage control room in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Control Room \u2014 Harness" },
+      { property: "og:description", content: "Manage control room in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: OrgView,
 });
 

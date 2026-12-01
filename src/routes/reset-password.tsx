@@ -13,7 +13,13 @@ export const Route = createFileRoute("/reset-password")({
   // server HTML matches the client's first render (ssr:false caused a hydration
   // mismatch / blank screen in production).
   validateSearch: searchSchema,
-  head: () => ({ meta: [{ title: "Reset password — Harness" }] }),
+  head: () => ({ meta: [{ title: "Reset password — Harness" },
+      { name: "description", content: "Manage reset password in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Reset password \u2014 Harness" },
+      { property: "og:description", content: "Manage reset password in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: ResetPasswordPage,
 });
 

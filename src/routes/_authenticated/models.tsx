@@ -19,7 +19,13 @@ const INITIAL: Provider[] = [
 const STORAGE_KEY = "harness.models.state";
 
 export const Route = createFileRoute("/_authenticated/models")({
-  head: () => ({ meta: [{ title: "Models — Harness" }] }),
+  head: () => ({ meta: [{ title: "Models — Harness" },
+      { name: "description", content: "Manage models in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Models \u2014 Harness" },
+      { property: "og:description", content: "Manage models in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: ModelsView,
 });
 

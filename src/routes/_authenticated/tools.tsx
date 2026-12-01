@@ -190,6 +190,8 @@ export const Route = createFileRoute("/_authenticated/tools")({
       { name: "description", content: "Register, enable, and monitor the tool capabilities available to your agent fleet." },
       { property: "og:title", content: "Tools — Harness" },
       { property: "og:description", content: "Register, enable, and monitor agent tool capabilities." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ToolsView,

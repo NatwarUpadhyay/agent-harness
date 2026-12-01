@@ -379,6 +379,10 @@ export const Route = createFileRoute("/_authenticated/retriever")({
     meta: [
       { title: "Retriever — Harness" },
       { name: "description", content: "Tune retrieval strategy, top-k, threshold, and reranker with a live test playground." },
+      { property: "og:title", content: "Retriever \u2014 Harness" },
+      { property: "og:description", content: "Tune retrieval strategy, top-k, threshold, and reranker with a live test playground." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: RetrieverView,

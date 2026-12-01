@@ -69,7 +69,13 @@ const PLAN_TIERS: Array<{
 ];
 
 export const Route = createFileRoute("/_authenticated/settings")({
-  head: () => ({ meta: [{ title: "Settings — Harness" }] }),
+  head: () => ({ meta: [{ title: "Settings — Harness" },
+      { name: "description", content: "Manage settings in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Settings \u2014 Harness" },
+      { property: "og:description", content: "Manage settings in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: SettingsPage,
 });
 

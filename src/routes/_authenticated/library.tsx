@@ -13,6 +13,10 @@ export const Route = createFileRoute("/_authenticated/library")({
     meta: [
       { title: "Library — Harness" },
       { name: "description", content: "Browse public workflows and workspace-shared prompts." },
+      { property: "og:title", content: "Library \u2014 Harness" },
+      { property: "og:description", content: "Browse public workflows and workspace-shared prompts." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: LibraryPage,

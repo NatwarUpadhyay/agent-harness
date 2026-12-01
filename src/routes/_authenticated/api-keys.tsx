@@ -10,6 +10,8 @@ export const Route = createFileRoute("/_authenticated/api-keys")({
       { name: "description", content: "Programmatic access keys and service accounts for Harness. Scope, rotate, and revoke keys used by CI, agents, and integrations." },
       { property: "og:title", content: "API Keys — Harness" },
       { property: "og:description", content: "Programmatic access keys and service accounts for Harness." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ApiKeysView,

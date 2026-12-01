@@ -26,6 +26,8 @@ export const Route = createFileRoute("/_authenticated/reliability")({
         property: "og:description",
         content: "Track error budgets, burn rate and exhaustion forecasts across your agent platform.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ReliabilityPage,

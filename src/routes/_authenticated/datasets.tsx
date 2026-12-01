@@ -71,6 +71,16 @@ export const FILTER_MODE_VERB: Record<FilterMode, string> = {
   notregex: "avoid the pattern",
 };
 
+export function filterPatternError(query: string, mode: FilterMode): string | null {
+  if ((mode !== "regex" && mode !== "notregex") || query.trim() === "") return null;
+  try {
+    new RegExp(query.trim());
+    return null;
+  } catch {
+    return "Invalid pattern. Check brackets, parentheses, and escape characters.";
+  }
+}
+
 function valueMatches(haystack: string, q: string, matchCase: boolean, mode: FilterMode) {
   if (mode === "regex") {
     try {
@@ -104,6 +114,7 @@ export function withFilteredRows(
 ): StoredDataset {
   const q = query.trim();
   if (q === "") return d;
+  if (filterPatternError(q, mode)) return { ...d, preview: [] };
   const scopeCols = filterCol !== "all" && d.columns.includes(filterCol) ? [filterCol] : d.columns;
   return {
     ...d,
@@ -272,6 +283,7 @@ function DatasetsView() {
   const [filterCol, setFilterCol] = useState<string | "all">("all");
   const [matchCase, setMatchCase] = useState(false);
   const [filterMode, setFilterMode] = useState<FilterMode>("contains");
+  const patternError = filterPatternError(rowQuery, filterMode);
   const [recentFilters, setRecentFilters] = useState<string[]>([]);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [wrapText, setWrapText] = useState(false);
@@ -890,9 +902,16 @@ function DatasetsView() {
                         onBlur={() => recordFilter(rowQuery)}
                         onKeyDown={(e) => { if (e.key === "Enter") recordFilter(rowQuery); }}
                         aria-label="Filter preview rows"
+                        aria-invalid={patternError !== null}
+                        aria-describedby={patternError ? "filter-pattern-error" : undefined}
                         placeholder="Filter rows…"
                         className="h-8 w-[200px] rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] pl-8 pr-2.5 text-[12px] outline-none focus:border-[var(--accent)]"
                       />
+                      {patternError && (
+                        <p id="filter-pattern-error" role="alert" className="mt-1 max-w-[200px] text-xs text-destructive">
+                          {patternError}
+                        </p>
+                      )}
                     </div>
                     <div className="relative">
                       <button
@@ -986,6 +1005,8 @@ function DatasetsView() {
                               ? "Keep only rows where no cell ends with the filter text"
                             : filterMode === "regex"
                               ? "Match cell values against a regular expression pattern"
+                            : filterMode === "notregex"
+                              ? "Keep only rows where no cell matches the regular expression pattern"
                             : filterMode === "excludes"
                               ? "Keep only rows where no cell contains the filter text"
                             : "Match only cell values identical to the filter text"
@@ -1461,8 +1482,7 @@ onClick={() => { setRowQuery(""); setFilterCol("all"); setFilterMode("contains")
                                   colSpan={preview.columns.length + 3}
                                   className="px-3 py-10 text-center text-[12px] text-[var(--text-muted)]"
                                 >
-                                  No preview rows {FILTER_MODE_VERB[filterMode]} “{rowQuery.trim()}”
-                                  {filterCol !== "all" ? ` in ${filterCol}` : ""}.{" "}
+                                  {patternError ? "No rows displayed until the pattern is valid." : `No preview rows ${FILTER_MODE_VERB[filterMode]} “${rowQuery.trim()}”${filterCol !== "all" ? ` in ${filterCol}` : ""}.`}{" "}
                                   <button
                                     type="button"
                                     onClick={() => { setRowQuery(""); setFilterCol("all"); persistViewFilter(preview.id, ""); persistViewFilterCol(preview.id, "all"); }}

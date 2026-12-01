@@ -62,7 +62,12 @@ const VENDORS: Vendor[] = [
 ];
 
 export const Route = createFileRoute("/_authenticated/integrations")({
-  head: () => ({ meta: [{ title: "Integrations — Harness" }, { name: "description", content: "Connect vendors, run compatibility checks, and preview capability coverage across your agent stack." }] }),
+  head: () => ({ meta: [{ title: "Integrations — Harness" }, { name: "description", content: "Connect vendors, run compatibility checks, and preview capability coverage across your agent stack." },
+      { property: "og:title", content: "Integrations \u2014 Harness" },
+      { property: "og:description", content: "Connect vendors, run compatibility checks, and preview capability coverage across your agent stack." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: IntegrationsPage,
 });
 

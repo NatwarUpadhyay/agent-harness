@@ -20,6 +20,10 @@ export const Route = createFileRoute("/_authenticated/memory")({
     meta: [
       { title: "Memory — Harness" },
       { name: "description", content: "Long-term vector stores powering agent recall." },
+      { property: "og:title", content: "Memory \u2014 Harness" },
+      { property: "og:description", content: "Long-term vector stores powering agent recall." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: MemoryPage,

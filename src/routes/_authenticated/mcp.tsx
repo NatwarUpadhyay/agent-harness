@@ -16,7 +16,13 @@ const seed: Server[] = [
 ];
 
 export const Route = createFileRoute("/_authenticated/mcp")({
-  head: () => ({ meta: [{ title: "MCP — Harness" }] }),
+  head: () => ({ meta: [{ title: "MCP — Harness" },
+      { name: "description", content: "Manage mcp in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "MCP \u2014 Harness" },
+      { property: "og:description", content: "Manage mcp in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: McpView,
 });
 

@@ -15,6 +15,10 @@ export const Route = createFileRoute("/checkout/success")({
     meta: [
       { title: "Checkout success — Harness" },
       { name: "description", content: "Your Harness plan has been activated." },
+      { property: "og:title", content: "Checkout success \u2014 Harness" },
+      { property: "og:description", content: "Your Harness plan has been activated." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CheckoutSuccessPage,

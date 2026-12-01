@@ -299,6 +299,12 @@ function ExperimentsView() {
 }
 
 export const Route = createFileRoute("/_authenticated/experiments")({
-  head: () => ({ meta: [{ title: "Experiments — Harness" }] }),
+  head: () => ({ meta: [{ title: "Experiments — Harness" },
+      { name: "description", content: "Manage experiments in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Experiments \u2014 Harness" },
+      { property: "og:description", content: "Manage experiments in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: ExperimentsView,
 });

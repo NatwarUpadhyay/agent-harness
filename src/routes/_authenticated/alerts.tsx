@@ -135,7 +135,13 @@ const statusStyle: Record<IncidentStatus, { dot: string; text: string; bg: strin
 };
 
 export const Route = createFileRoute("/_authenticated/alerts")({
-  head: () => ({ meta: [{ title: "Alerts — Harness" }] }),
+  head: () => ({ meta: [{ title: "Alerts — Harness" },
+      { name: "description", content: "Manage alerts in Harness, your enterprise AI agent control plane." },
+      { property: "og:title", content: "Alerts \u2014 Harness" },
+      { property: "og:description", content: "Manage alerts in Harness, your enterprise AI agent control plane." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] }),
   component: AlertsView,
 });
 
