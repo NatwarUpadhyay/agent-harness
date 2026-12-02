@@ -295,6 +295,7 @@ function DatasetsView() {
   const [selectedRows, setSelectedRows] = useState<Set<Record<string, string>>>(new Set());
   const lastAnchorRef = useRef<number | null>(null);
   const shiftClickRef = useRef(false);
+  const rowFilterRef = useRef<HTMLInputElement>(null);
 
   const viewRows = (d: StoredDataset): StoredDataset => {
     const f = withFilteredRows(d, rowQuery, matchCase, filterCol, filterMode);
@@ -564,12 +565,19 @@ function DatasetsView() {
         setPreview(null);
         return;
       }
-      if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
       const target = e.target as HTMLElement | null;
       const inEditable =
         target instanceof HTMLInputElement ||
         target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
         (target?.isContentEditable ?? false);
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !inEditable) {
+        e.preventDefault();
+        rowFilterRef.current?.focus();
+        rowFilterRef.current?.select();
+        return;
+      }
+      if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
       if (inEditable) return;
       if (e.key.toLowerCase() === "a") {
         e.preventDefault();
@@ -897,6 +905,7 @@ function DatasetsView() {
                     <div className="relative">
                       <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--text-muted)]" />
                       <input
+                        ref={rowFilterRef}
                         value={rowQuery}
                         onChange={(e) => { setRowQuery(e.target.value); persistViewFilter(preview.id, e.target.value); }}
                         onBlur={() => recordFilter(rowQuery)}
@@ -904,7 +913,7 @@ function DatasetsView() {
                         aria-label="Filter preview rows"
                         aria-invalid={patternError !== null}
                         aria-describedby={patternError ? "filter-pattern-error" : undefined}
-                        placeholder="Filter rows…"
+                        placeholder="Filter rows… (press /)"
                         className="h-8 w-[200px] rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] pl-8 pr-2.5 text-[12px] outline-none focus:border-[var(--accent)]"
                       />
                       {patternError && (
