@@ -21,6 +21,21 @@ const dataset: StoredDataset = {
 };
 
 describe("dataset preview filtering", () => {
+  it("finds blank, whitespace-only, and missing values in is-empty mode", () => {
+    const sparse: StoredDataset = {
+      ...dataset,
+      preview: [
+        { ticket: "T-1", status: "", requester: "ada@example.com" },
+        { ticket: "T-2", status: "   " },
+        { ticket: "T-3", status: "closed", requester: "grace@example.com" },
+      ],
+    };
+
+    expect(withFilteredRows(sparse, "", false, "status", "empty").preview.map((row) => row.ticket)).toEqual(["T-1", "T-2"]);
+    expect(withFilteredRows(sparse, "", false, "requester", "empty").preview.map((row) => row.ticket)).toEqual(["T-2"]);
+    expect(withFilteredRows(sparse, "", false, "all", "empty").preview.map((row) => row.ticket)).toEqual(["T-1", "T-2"]);
+  });
+
   it("rejects invalid patterns in both positive and negative filters and exports", () => {
     expect(withFilteredRows(dataset, "[", false, "all", "regex").preview).toEqual([]);
     expect(withFilteredRows(dataset, "[", false, "all", "notregex").preview).toEqual([]);
