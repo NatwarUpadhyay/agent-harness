@@ -48,8 +48,11 @@ invitations, workspace sharing, and the pricing page are wired end to end. Works
 integrations) is stored in the cloud with workspace (`owner_id`) scoping, so teammates
 see the same resources across sessions and devices.
 
-- **Test suite:** 23 files / 185 tests, plus a clean TypeScript check and production build.
-- **Phase 116 (latest):** the dataset preview filter has an **Is empty** mode that finds
+- **Test suite:** 23 files / 186 tests, plus a clean TypeScript check and production build.
+- **Phase 117 (latest):** the dataset preview filter gains an **Is not empty** mode — the
+  mirror of **Is empty** — keeping only rows whose cells all have a value, across every
+  column or just the one you pick. Copies and exports use the same rows.
+- **Phase 116:** the dataset preview filter has an **Is empty** mode that finds
   blank, whitespace-only, and missing cells. Scope it to one column or all columns; copies
   and exports use the same rows.
 - **Next up:** mobile approvals for incident triage and budget approvals, plus scheduled
@@ -184,7 +187,7 @@ environment, never in the browser.
 
 ### Tests
 
-The Vitest + Testing Library suite (23 files / 185 tests) covers the main interactive
+The Vitest + Testing Library suite (23 files / 186 tests) covers the main interactive
 surfaces and pure logic: harness canvas, dashboard, header/sidebar, evaluations, agents,
 projects, login, dataset filtering, usage math, retry logic, SLOs, billing, anomaly
 detection, spend attribution, remediation policy/teams/analytics, cost remediation, burn

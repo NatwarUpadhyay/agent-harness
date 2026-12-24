@@ -41,7 +41,7 @@ function relTime(ts: number): string {
   return new Date(ts).toISOString().slice(0, 10);
 }
 
-export type FilterMode = "contains" | "starts" | "ends" | "exact" | "excludes" | "notequal" | "notstarts" | "notends" | "regex" | "notregex" | "empty";
+export type FilterMode = "contains" | "starts" | "ends" | "exact" | "excludes" | "notequal" | "notstarts" | "notends" | "regex" | "notregex" | "empty" | "notempty";
 
 // How the row-count line describes each mode: "Showing 3 of 50 rows <phrase> “acme”".
 export const FILTER_MODE_PHRASE: Record<FilterMode, string> = {
@@ -56,6 +56,7 @@ export const FILTER_MODE_PHRASE: Record<FilterMode, string> = {
   regex: "matching the pattern",
   notregex: "not matching the pattern",
   empty: "with an empty value",
+  notempty: "with every value filled",
 };
 
 // How the empty state describes each mode: "No preview rows <verb> “acme”".
@@ -71,6 +72,7 @@ export const FILTER_MODE_VERB: Record<FilterMode, string> = {
   regex: "match the pattern",
   notregex: "avoid the pattern",
   empty: "have an empty value",
+  notempty: "have every value filled",
 };
 
 export function filterPatternError(query: string, mode: FilterMode): string | null {
@@ -120,6 +122,12 @@ export function withFilteredRows(
     return {
       ...d,
       preview: d.preview.filter((row) => scopeCols.some((c) => (row[c] ?? "").trim() === "")),
+    };
+  }
+  if (mode === "notempty") {
+    return {
+      ...d,
+      preview: d.preview.filter((row) => scopeCols.every((c) => (row[c] ?? "").trim() !== "")),
     };
   }
   if (q === "") return d;
@@ -465,7 +473,7 @@ function DatasetsView() {
         const rawFilterMode = localStorage.getItem(`harness:preview:filter-mode:${preview.id}`);
         if (rawFilterMode) {
           const parsedFilterMode: unknown = JSON.parse(rawFilterMode);
-          if (parsedFilterMode === "contains" || parsedFilterMode === "starts" || parsedFilterMode === "ends" || parsedFilterMode === "exact" || parsedFilterMode === "excludes" || parsedFilterMode === "notequal" || parsedFilterMode === "notstarts" || parsedFilterMode === "notends" || parsedFilterMode === "regex" || parsedFilterMode === "notregex" || parsedFilterMode === "empty") {
+          if (parsedFilterMode === "contains" || parsedFilterMode === "starts" || parsedFilterMode === "ends" || parsedFilterMode === "exact" || parsedFilterMode === "excludes" || parsedFilterMode === "notequal" || parsedFilterMode === "notstarts" || parsedFilterMode === "notends" || parsedFilterMode === "regex" || parsedFilterMode === "notregex" || parsedFilterMode === "empty" || parsedFilterMode === "notempty") {
             restoredFilterMode = parsedFilterMode;
           }
         }
@@ -921,8 +929,8 @@ function DatasetsView() {
                         aria-label="Filter preview rows"
                         aria-invalid={patternError !== null}
                         aria-describedby={patternError ? "filter-pattern-error" : undefined}
-                        disabled={filterMode === "empty"}
-                        placeholder={filterMode === "empty" ? "No text needed for empty cells" : "Filter rows… (press /)"}
+                        disabled={filterMode === "empty" || filterMode === "notempty"}
+                        placeholder={filterMode === "empty" || filterMode === "notempty" ? "No text needed for this filter" : "Filter rows… (press /)"}
                         className="h-8 w-[200px] rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] pl-8 pr-2.5 text-[12px] outline-none focus:border-[var(--accent)] disabled:opacity-60"
                       />
                       {patternError && (
@@ -1011,6 +1019,8 @@ function DatasetsView() {
                       title={
                         filterMode === "empty"
                           ? "Keep rows with a blank, whitespace-only, or missing value; no filter text is needed"
+                          : filterMode === "notempty"
+                            ? "Keep rows where every cell has a value; no filter text is needed"
                           : filterMode === "contains"
                           ? "Match the filter text anywhere inside a cell value"
                           : filterMode === "starts"
@@ -1044,6 +1054,7 @@ function DatasetsView() {
                       <option value="regex">Matches pattern</option>
                       <option value="notregex">Doesn&apos;t match pattern</option>
                       <option value="empty">Is empty</option>
+                      <option value="notempty">Is not empty</option>
                     </select>
                     <button
                       type="button"
@@ -1173,7 +1184,7 @@ function DatasetsView() {
                         </>
                       )}
                     </div>
-                    {(rowQuery !== "" || filterMode === "empty" || sortCol !== null) && (
+                    {(rowQuery !== "" || filterMode === "empty" || filterMode === "notempty" || sortCol !== null) && (
                       <button
 onClick={() => { setRowQuery(""); setFilterCol("all"); setFilterMode("contains"); setSortCol(null); setSortDir("asc"); setWrapText(false); setMatchCase(false); persistViewFilter(preview.id, ""); persistViewFilterCol(preview.id, "all"); persistFilterMode(preview.id, "contains"); persistViewSort(preview.id, null, "asc"); persistWrapText(preview.id, false); persistMatchCase(preview.id, false); const next = new Set<string>(); setHiddenCols(next); persistHiddenCols(preview.id, next); setColOrder([]); persistColOrder(preview.id, []); }}
                         className="h-8 px-2.5 rounded-md border border-[var(--border-subtle)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -1336,8 +1347,8 @@ onClick={() => { setRowQuery(""); setFilterCol("all"); setFilterMode("contains")
                       <div className="text-[11px] text-[var(--text-muted)] font-mono-tabular mb-2 flex items-center gap-3 flex-wrap">
                         <span>
                           Showing {visibleRows.length} of {preview.preview.length} preview rows
-                          {(rq !== "" || filterMode === "empty") && (filterMode === "empty"
-                            ? ` with an empty value${filterCol !== "all" ? ` in ${filterCol}` : ""}`
+                          {(rq !== "" || filterMode === "empty" || filterMode === "notempty") && (filterMode === "empty" || filterMode === "notempty"
+                            ? ` ${FILTER_MODE_PHRASE[filterMode]}${filterCol !== "all" ? ` in ${filterCol}` : ""}`
                             : ` ${FILTER_MODE_PHRASE[filterMode]} “${rowQuery.trim()}”${filterCol !== "all" ? ` in ${filterCol}` : ""}${matchCase ? " (case-sensitive)" : ""}`)}
                         </span>
                         <span className="opacity-70" title="Keyboard: Ctrl/⌘+A selects all visible rows · Ctrl/⌘+Shift+A clears the selection">
@@ -1507,8 +1518,8 @@ onClick={() => { setRowQuery(""); setFilterCol("all"); setFilterMode("contains")
                                 >
                                   {patternError
                                     ? "No rows displayed until the pattern is valid."
-                                    : filterMode === "empty"
-                                      ? `No preview rows have an empty value${filterCol !== "all" ? ` in ${filterCol}` : ""}.`
+                                    : filterMode === "empty" || filterMode === "notempty"
+                                      ? `No preview rows ${FILTER_MODE_VERB[filterMode]}${filterCol !== "all" ? ` in ${filterCol}` : ""}.`
                                       : `No preview rows ${FILTER_MODE_VERB[filterMode]} “${rowQuery.trim()}”${filterCol !== "all" ? ` in ${filterCol}` : ""}.`}{" "}
                                   <button
                                     type="button"
@@ -1523,11 +1534,11 @@ onClick={() => { setRowQuery(""); setFilterCol("all"); setFilterMode("contains")
                           </tbody>
                         </table>
                       </div>
-                      {(rq !== "" || filterMode === "empty") && (
+                      {(rq !== "" || filterMode === "empty" || filterMode === "notempty") && (
                         <div className="mt-2 text-[10px] text-[var(--text-muted)]">
                           {visibleRows.length} of {preview.preview.length} preview rows {FILTER_MODE_PHRASE[filterMode]}
-                          {filterMode !== "empty" && ` “${rowQuery.trim()}”`}
-                          {filterCol !== "all" ? ` in ${filterCol}` : ""}{matchCase && filterMode !== "empty" ? " (case-sensitive)" : ""}.
+                          {filterMode !== "empty" && filterMode !== "notempty" && ` “${rowQuery.trim()}”`}
+                          {filterCol !== "all" ? ` in ${filterCol}` : ""}{matchCase && filterMode !== "empty" && filterMode !== "notempty" ? " (case-sensitive)" : ""}.
                         </div>
                       )}
                     </>
