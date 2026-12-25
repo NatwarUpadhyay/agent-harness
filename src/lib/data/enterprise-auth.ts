@@ -53,10 +53,10 @@ export type TeamBudgetConfig = z.infer<typeof teamBudgetSchema>;
 
 export const enterpriseAuthSchema = z.object({
   sso: ssoProviderSchema.array().default([]),
-  scim: scimConfigSchema.default({}),
+  scim: scimConfigSchema.prefault({}),
   allowedDomains: z.string().array().default([]),
   passwordLoginEnabled: z.boolean().default(true),
-  remediationDefaults: remediationDefaultsSchema.default({}),
+  remediationDefaults: remediationDefaultsSchema.prefault({}),
   remediationTeams: teamBudgetSchema.array().default([]),
 });
 

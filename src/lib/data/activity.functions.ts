@@ -42,7 +42,7 @@ const createSchema = z.object({
   kind: kindSchema,
   title: z.string().min(1).max(160),
   body: z.string().min(1).max(500),
-  metadata: z.record(z.unknown()).default({}),
+  metadata: z.record(z.string(), z.unknown()).default({}),
 });
 
 const idSchema = z.object({ id: z.string().uuid() });
