@@ -2,7 +2,8 @@ import { createFileRoute, useSearch, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { useServerFn } from "@tanstack/react-start";
-import { Hexagon, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { HarnessLogo } from "@/components/brand/HarnessLogo";
 import { provisionPlanFromCheckout } from "@/lib/data/checkout.functions";
 
 const searchSchema = z.object({
@@ -48,9 +49,8 @@ function CheckoutSuccessPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-base)] flex items-center justify-center px-4">
       <div className="w-full max-w-md text-center">
-        <Link to="/" className="inline-flex items-center gap-2 text-[var(--text-primary)] mb-8">
-          <Hexagon className="h-5 w-5 text-[var(--accent)]" />
-          <span className="text-[15px] font-semibold tracking-tight">Harness</span>
+        <Link to="/" className="inline-flex items-center gap-2 text-[var(--text-primary)] mb-8" aria-label="Harness home">
+          <HarnessLogo markClassName="h-7 w-7 rounded-md" wordmarkClassName="text-[12px]" />
         </Link>
 
         <div className="rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-8">

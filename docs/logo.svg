@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Harness">
+  <rect width="128" height="128" rx="28" fill="#050506"/>
+  <g transform="translate(32 32) scale(2)">
+    <path d="M10 9.5v13M22 9.5v13M10 16h12" stroke="#F5F5F3" stroke-width="2.25" stroke-linecap="round" fill="none"/>
+    <circle cx="10" cy="8" r="2.5" fill="#F5F5F3"/>
+    <circle cx="22" cy="8" r="2.5" fill="#F5F5F3"/>
+    <circle cx="10" cy="24" r="2.5" fill="#F5F5F3"/>
+    <circle cx="22" cy="24" r="2.5" fill="#F5F5F3"/>
+  </g>
+</svg>

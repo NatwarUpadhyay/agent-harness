@@ -1,11 +1,12 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
-import { Hexagon, ChevronsLeft, ChevronsRight, LogOut } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { useUiStore } from "@/stores/ui";
 import { navGroups } from "./nav-config";
 import { cn } from "@/lib/utils";
 import { useEntityCounts } from "@/lib/hooks/use-entities";
+import { HarnessLogo } from "@/components/brand/HarnessLogo";
 
 const COUNT_ROUTES: Record<string, "agents" | "tools" | "workflows" | "experiments"> = {
   "/agents": "agents",
@@ -44,17 +45,16 @@ export function Sidebar() {
         )}
         style={{
           backgroundImage:
-            "radial-gradient(circle at 0% 100%, rgba(79,122,255,0.18), transparent 55%)",
+            "linear-gradient(180deg, rgba(255,255,255,0.035) 0%, transparent 180px)",
         }}
       >
       <div className="flex h-14 items-center justify-between px-4 border-b border-[var(--border-subtle)]">
-        <Link to="/" className="flex items-center gap-2 overflow-hidden">
-          <div className="grid h-7 w-7 place-items-center rounded-md bg-[var(--accent-muted)] text-[var(--text-accent)] shrink-0">
-            <Hexagon className="h-4 w-4" strokeWidth={2.2} />
-          </div>
-          {!collapsed && (
-            <span className="font-semibold tracking-tight text-[15px]">Harness</span>
-          )}
+        <Link to="/" className="flex items-center gap-2 overflow-hidden" aria-label="Harness home">
+          <HarnessLogo
+            wordmark={!collapsed}
+            markClassName={collapsed ? "h-7 w-7 rounded-md" : "h-7 w-7 rounded-md"}
+            wordmarkClassName="text-[12px]"
+          />
         </Link>
         <button
           onClick={toggle}

@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { Hexagon, Check, Loader2, ArrowRight, Sparkles, Zap, Shield } from "lucide-react";
+import { Check, Loader2, ArrowRight, Sparkles, Zap, Shield } from "lucide-react";
+import { HarnessLogo } from "@/components/brand/HarnessLogo";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { getBillingPlan, type BillingPlan } from "@/lib/data/billing.functions";
@@ -127,9 +128,8 @@ function PricingPage() {
     <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
       <header className="border-b border-[var(--border-default)] bg-[var(--bg-base)]/80 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 text-[var(--text-primary)]">
-            <Hexagon className="h-5 w-5 text-[var(--accent)]" />
-            <span className="text-[15px] font-semibold tracking-tight">Harness</span>
+          <Link to="/" className="flex items-center gap-2 text-[var(--text-primary)]" aria-label="Harness home">
+            <HarnessLogo markClassName="h-7 w-7 rounded-md" wordmarkClassName="text-[12px]" />
           </Link>
           <div className="flex items-center gap-4">
             <Link to="/login" className="text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]">

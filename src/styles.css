@@ -25,7 +25,7 @@
   --color-popover: var(--bg-elevated);
   --color-popover-foreground: var(--text-primary);
   --color-primary: var(--accent);
-  --color-primary-foreground: #0A0A0B;
+  --color-primary-foreground: #050506;
   --color-secondary: var(--bg-elevated);
   --color-secondary-foreground: var(--text-primary);
   --color-muted: var(--bg-surface);
@@ -65,34 +65,35 @@
 }
 
 :root {
-  /* Graphite — deep charcoal, warm off-white, single cool accent */
-  --bg-base: #0A0A0B;
-  --bg-surface: #141416;
-  --bg-elevated: #1F1F22;
-  --bg-overlay: #26262A;
+  /* Onyx — black stock, bone white, hairline rules, no colour glows */
+  --bg-base: #050506;
+  --bg-surface: #0C0C0D;
+  --bg-elevated: #151516;
+  --bg-overlay: #1D1D1F;
 
-  --border-subtle: rgba(255, 255, 255, 0.04);
-  --border-default: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.055);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
 
-  /* Restrained cool accent — used on CTAs, focus rings, active state, charts */
-  --accent: #C7C7CC;
-  --accent-hover: #E6E6E6;
-  --accent-muted: rgba(199, 199, 204, 0.08);
-  --accent-border: rgba(199, 199, 204, 0.18);
+  /* One accent: bone white. Colour is kept only for status meaning. */
+  --accent: #F1F1EF;
+  --accent-hover: #FFFFFF;
+  --accent-muted: rgba(255, 255, 255, 0.06);
+  --accent-border: rgba(255, 255, 255, 0.24);
 
-  --text-primary: #E6E6E6;
-  --text-secondary: #8E8E93;
-  --text-muted: #5A5A5F;
-  --text-accent: #F2F2F4;
+  --text-primary: #F1F1EF;
+  --text-secondary: #9C9C9E;
+  --text-muted: #636365;
+  --text-accent: #FFFFFF;
 
-  --success: #30D158;
-  --warning: #FF9F0A;
-  --danger: #FF453A;
+  --success: #3DD68C;
+  --warning: #F5A524;
+  --danger: #F0524A;
 
-  --violet: #BF5AF2;
-  --teal: #64D2FF;
-  --amber: #FFD60A;
+  /* Categorical slots stay monochrome so charts match the onyx theme */
+  --violet: #C9C9CC;
+  --teal: #D4D4D6;
+  --amber: #E5E5E7;
 
   color-scheme: dark;
 }
@@ -125,8 +126,13 @@
   }
 
   ::selection {
-    background: rgba(230, 230, 230, 0.18);
+    background: rgba(241, 241, 239, 0.22);
     color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--accent-border);
+    outline-offset: 2px;
   }
 
   ::-webkit-scrollbar { width: 10px; height: 10px; }

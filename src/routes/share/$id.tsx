@@ -6,7 +6,8 @@ import ReactFlow, {
 } from "reactflow";
 import "reactflow/dist/style.css";
 import { supabase } from "@/integrations/supabase/client";
-import { Hexagon, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { HarnessLogo } from "@/components/brand/HarnessLogo";
 import { nodeTypes } from "@/features/harness/HarnessCanvas";
 
 export const Route = createFileRoute("/share/$id")({
@@ -45,11 +46,8 @@ function SharedWorkflowView() {
   return (
     <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex flex-col">
       <header className="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-[var(--border-subtle)]">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="grid h-7 w-7 place-items-center rounded-md bg-[var(--accent-muted)] text-[var(--text-accent)]">
-            <Hexagon className="h-4 w-4" strokeWidth={2.2} />
-          </div>
-          <span className="font-semibold tracking-tight text-[15px]">Harness</span>
+        <Link to="/" className="flex items-center gap-2" aria-label="Harness home">
+          <HarnessLogo markClassName="h-7 w-7 rounded-md" wordmarkClassName="text-[12px]" />
         </Link>
         <div className="flex items-center gap-2 text-[12px] text-[var(--text-muted)]">
           <span className="hidden sm:inline">Read-only shared view</span>

@@ -51,7 +51,7 @@ export function DashboardView() {
   const toolDist = useMemo(() => {
     const byCat: Record<string, number> = {};
     tools.forEach((t) => { byCat[t.category] = (byCat[t.category] ?? 0) + t.callCount; });
-    const palette = ["#E6E6E6", "#A0A0A5", "#6E6E73", "#48484D", "#2C2C30"];
+    const palette = ["#F1F1EF", "#B4B4B7", "#7E7E82", "#4E4E52", "#2A2A2D"];
     return Object.entries(byCat).map(([name, value], i) => ({ name, value, color: palette[i % palette.length] }));
   }, []);
 
@@ -140,8 +140,8 @@ export function DashboardView() {
               <AreaChart data={timeseries} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                 <defs>
                   <linearGradient id="callsFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%"   stopColor="rgba(79,122,255,0.25)" />
-                    <stop offset="100%" stopColor="rgba(79,122,255,0)" />
+                    <stop offset="0%"   stopColor="rgba(241,241,239,0.20)" />
+                    <stop offset="100%" stopColor="rgba(241,241,239,0)" />
                   </linearGradient>
                 </defs>
                 <CartesianGrid stroke="var(--border-subtle)" vertical={false} />

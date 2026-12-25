@@ -67,7 +67,7 @@ const byModel = MODELS.map((m, i) => ({
   model: m,
   tokens: employees.filter(e => e.topModel === m).reduce((s, e) => s + e.tokensIn + e.tokensOut, 0),
   cost: employees.filter(e => e.topModel === m).reduce((s, e) => s + e.cost, 0),
-  color: ["#4F7AFF","#8B5CF6","#EC4899","#22D3EE"][i],
+  color: ["#F1F1EF","#B4B4B7","#7E7E82","#4E4E52"][i],
 }));
 
 export const Route = createFileRoute("/_authenticated/usage")({

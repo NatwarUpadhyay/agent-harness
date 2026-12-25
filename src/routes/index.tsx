@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { Hexagon } from "lucide-react";
+import { HarnessMark } from "@/components/brand/HarnessLogo";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
@@ -38,8 +38,10 @@ function IndexRedirect() {
   return (
     <div className="min-h-screen w-full bg-[var(--bg-base)] flex items-center justify-center">
       <div className="flex items-center gap-2.5 text-[var(--text-muted)]">
-        <Hexagon className="h-5 w-5 animate-pulse" strokeWidth={2.2} />
-        <span className="text-[13px]">Loading Harness…</span>
+        <span className="grid h-8 w-8 place-items-center rounded-[7px] bg-[#F5F5F3] text-[#050506]">
+          <HarnessMark className="h-[18px] w-[18px] animate-pulse" />
+        </span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em]">Loading Harness…</span>
       </div>
     </div>
   );

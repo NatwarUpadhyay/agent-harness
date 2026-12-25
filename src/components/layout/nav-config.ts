@@ -2,7 +2,7 @@ import {
   LayoutDashboard, FolderKanban, Workflow, Bot, Brain, Database, BookOpen,
   Search, Boxes, FileText, Wrench, Plug, ShieldCheck, Activity, Beaker,
   Scale, FileStack, Rocket, FlaskConical, Settings, Cable, Library, Coins,
-  Shield, KeyRound, Sparkles, Building2, Compass, Bell, Wallet, ShieldX, GitBranch, HeartPulse, PlayCircle, CalendarClock, Siren, Megaphone,
+  Shield, KeyRound, Sparkles, Building2, Compass, Bell, Wallet, ShieldX, GitBranch, HeartPulse, PlayCircle, CalendarClock, Siren, Megaphone, Cloud,
 } from "lucide-react";
 
 import type { LucideIcon } from "lucide-react";
@@ -81,6 +81,7 @@ export const navGroups: NavGroup[] = [
     label: "Growth",
     items: [
       { to: "/deployments", label: "Deployments", icon: Rocket },
+      { to: "/azure", label: "Azure", icon: Cloud },
       { to: "/research", label: "Research", icon: FlaskConical },
     ],
   },

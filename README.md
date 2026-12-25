@@ -1,6 +1,6 @@
 <div align="center">
 
-![Harness](docs/hero.png)
+<img src="docs/logo.svg" alt="Harness logo" width="72" height="72" />
 
 # Harness
 
@@ -45,6 +45,8 @@ access control around their AI workflows.
 
 ## Current status
 
+![Harness canvas with a monochrome onyx theme](docs/hero.svg)
+
 **MVP launch ready.** Auth, cloud persistence, the canvas, the production execution
 engine, scheduling, remediation guardrails, cost governance, billing meters, team
 invitations, workspace sharing, and the pricing page are wired end to end. Workspace data
@@ -53,7 +55,12 @@ integrations) is stored in the cloud with workspace (`owner_id`) scoping, so tea
 see the same resources across sessions and devices.
 
 - **Test suite:** 24 files / 190 tests, plus a clean TypeScript check and production build.
-- **Phase 118 (latest):** **Duplicate rows** and **Unique rows** filters help inspect
+- **Phase 119 (latest):** **Onyx** black-and-white theme, a new Harness mark and
+  favicon, and an **Azure** page that maps the common Azure blockers to the
+  features that solve them. Bicep now stores secrets in Key Vault behind a
+  managed identity and keeps one warm web replica by default. See
+  [`docs/AZURE.md`](docs/AZURE.md).
+- **Phase 118:** **Duplicate rows** and **Unique rows** filters help inspect
   data quality within the stored preview. Compare all columns or a single column,
   with optional case sensitivity. Duplicate mode retains every repeated occurrence;
   unique mode retains values occurring exactly once. Copies and exports stay aligned.
@@ -142,7 +149,7 @@ The published build is at **[harness-flow-control.lovable.app](https://harness-f
 | Agent system | Harness, Runs, Schedules, Agents, Planner, Memory, Context, Retriever, Optimizer, Topology audit |
 | Configuration | Models, Prompt library, Tools, MCP, Integrations |
 | Quality | Evaluations, Reliability SLOs, Observability, Alerts, Activity, Experiments, Policies, Datasets, Usage & Cost, Budgets, Enforcement, Remediation ledger, Audit Log |
-| Growth | Deployments, Research |
+| Growth | Deployments, Azure, Research |
 | System | Governance, Enterprise auth, API Keys, Settings |
 
 Public routes: `/login`, `/reset-password`, `/pricing`, `/checkout/success`, `/share/:id`.
@@ -293,6 +300,28 @@ Metrics: `harness_ticks_total`, `harness_tick_failures_total`,
 `harness_runs_fired_total`, `harness_last_tick_success_timestamp_seconds`,
 `harness_tick_duration_seconds_sum` / `_count`.
 
+## Azure
+
+Most teams hit the same blockers when they put an agent harness on Azure:
+unclear access, surprise token spend, weak audit trails, schedule collisions at
+scale, and secrets spread across pipeline variables and laptops.
+
+Harness answers each one in the product:
+
+- **Access:** workspace roles, Entra ID SSO, SCIM, and scoped API keys.
+- **Cost:** budgets, notify / throttle / block modes, anomaly detection, and a
+  remediation ledger.
+- **Proof:** per-node run traces, prompt versions, and a SHA-256 audit chain.
+- **Schedules:** a Go worker with a Redis leader lock, retries, health, and
+  Prometheus metrics.
+- **Quality:** eval comparison, A/B experiments, topology audit, and dataset
+  preview filters.
+- **Secrets:** Bicep stores the Redis URL and scheduler secret in Key Vault.
+  Container Apps read them with a managed identity.
+
+The in-app **Azure** page has the full mapping, a saved readiness checklist, and
+copyable commands. The long form is in [`docs/AZURE.md`](docs/AZURE.md).
+
 ## Deployment notes
 
 - Branch history is connected to Lovable. Do not force push or rewrite pushed commits.
@@ -303,9 +332,12 @@ Metrics: `harness_ticks_total`, `harness_tick_failures_total`,
 - Local full stack: `cp .env.example .env`, fill Supabase values, then
   `docker compose up --build` (web on 3000, worker metrics on 9090, Redis).
 - Azure: `infra/bicep/main.bicep` creates Container Apps (web + worker),
-  Azure Cache for Redis, and Log Analytics. Parameters: `webImage`,
-  `workerImage`, `supabaseUrl`, `supabasePublishableKey`, `schedulerSecret`.
-  Build the images from `Dockerfile` and `worker/Dockerfile`.
+  Azure Cache for Redis, Key Vault, a managed identity, and Log Analytics.
+  Parameters: `webImage`, `workerImage`, optional `registryServer`,
+  `registryUsername`, `registryPassword`, `supabaseUrl`,
+  `supabasePublishableKey`, `schedulerSecret`, `webMinReplicas` (default 1),
+  `redisSku`. Build the images from `Dockerfile` and `worker/Dockerfile`.
+  Full guide: [`docs/AZURE.md`](docs/AZURE.md).
 
 ## Next up
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Harness canvas">
+  <rect width="1200" height="420" fill="#050506"/>
+  <g stroke="#1D1D1F" stroke-width="1">
+    <path d="M0 70h1200M0 140h1200M0 210h1200M0 280h1200M0 350h1200"/>
+    <path d="M100 0v420M200 0v420M300 0v420M400 0v420M500 0v420M600 0v420M700 0v420M800 0v420M900 0v420M1000 0v420M1100 0v420"/>
+  </g>
+
+  <g fill="none" stroke="#5A5A5D" stroke-width="1.5">
+    <path d="M340 178 C 400 178, 400 120, 460 120"/>
+    <path d="M340 202 C 400 202, 400 260, 460 260"/>
+    <path d="M700 120 C 760 120, 760 178, 820 178"/>
+    <path d="M700 260 C 760 260, 760 202, 820 202"/>
+  </g>
+  <g fill="#F5F5F3">
+    <circle cx="460" cy="120" r="3"/>
+    <circle cx="460" cy="260" r="3"/>
+    <circle cx="820" cy="178" r="3"/>
+    <circle cx="820" cy="202" r="3"/>
+  </g>
+
+  <g>
+    <rect x="180" y="160" width="160" height="60" rx="10" fill="#0C0C0D" stroke="#3A3A3D"/>
+    <text x="200" y="186" fill="#F1F1EF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.4">TRIGGER</text>
+    <text x="200" y="204" fill="#77777A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.6">webhook / schedule</text>
+  </g>
+  <g>
+    <rect x="460" y="90" width="240" height="60" rx="10" fill="#0C0C0D" stroke="#3A3A3D"/>
+    <text x="480" y="116" fill="#F1F1EF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.4">AGENT</text>
+    <text x="480" y="134" fill="#77777A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.6">plan · tools · memory</text>
+  </g>
+  <g>
+    <rect x="460" y="230" width="240" height="60" rx="10" fill="#0C0C0D" stroke="#3A3A3D"/>
+    <text x="480" y="256" fill="#F1F1EF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.4">EVALUATOR</text>
+    <text x="480" y="274" fill="#77777A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.6">rubric · pass gate</text>
+  </g>
+  <g>
+    <rect x="820" y="160" width="200" height="60" rx="10" fill="#0C0C0D" stroke="#3A3A3D"/>
+    <text x="840" y="186" fill="#F1F1EF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.4">DEPLOY</text>
+    <text x="840" y="204" fill="#77777A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.6">Azure Container Apps</text>
+  </g>
+
+  <g transform="translate(60 44)">
+    <rect width="44" height="44" rx="11" fill="#F5F5F3"/>
+    <g transform="translate(6 6) scale(1)">
+      <path d="M10 9.5v13M22 9.5v13M10 16h12" stroke="#050506" stroke-width="2.25" stroke-linecap="round" fill="none"/>
+      <circle cx="10" cy="8" r="2.5" fill="#050506"/>
+      <circle cx="22" cy="8" r="2.5" fill="#050506"/>
+      <circle cx="10" cy="24" r="2.5" fill="#050506"/>
+      <circle cx="22" cy="24" r="2.5" fill="#050506"/>
+    </g>
+    <text x="58" y="21" fill="#F1F1EF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" letter-spacing="3">HARNESS</text>
+    <text x="58" y="37" fill="#77777A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.8">AGENT CONTROL PLANE · ON AZURE</text>
+  </g>
+</svg>

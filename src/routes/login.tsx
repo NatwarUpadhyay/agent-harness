@@ -1,8 +1,9 @@
 import { createFileRoute, useNavigate, useSearch, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { Hexagon, Loader2, KeyRound, Mail, Building2 } from "lucide-react";
+import { Loader2, KeyRound, Mail, Building2 } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
+import { HarnessLogo } from "@/components/brand/HarnessLogo";
 import { loadEnterpriseAuth, isSsoEnforced, getPrimarySsoDomain } from "@/lib/data/enterprise-auth";
 
 const searchSchema = z.object({
@@ -205,14 +206,11 @@ function LoginPage() {
         className="w-full max-w-[480px] rounded-[12px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-8"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 0% 0%, rgba(79,122,255,0.08), transparent 55%)",
+            "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.06), transparent 60%)",
         }}
       >
-        <div className="flex items-center gap-2.5 mb-7">
-          <div className="grid h-8 w-8 place-items-center rounded-md bg-[var(--accent-muted)] text-[var(--text-accent)]">
-            <Hexagon className="h-4 w-4" strokeWidth={2.2} />
-          </div>
-          <span className="font-semibold tracking-tight text-[17px]">Harness</span>
+        <div className="mb-7">
+          <HarnessLogo markClassName="h-8 w-8" wordmarkClassName="text-[15px]"/>
         </div>
 
         <h1 className="text-[20px] font-semibold mb-1">{title}</h1>

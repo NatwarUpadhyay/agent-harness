@@ -63,10 +63,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Harness — Enterprise AI control plane" },
       { name: "description", content: "Operating system for enterprise AI agents." },
-      { name: "theme-color", content: "#0A0A0B" },
+      { name: "theme-color", content: "#050506" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
     ],
   }),
   shellComponent: RootShell,
