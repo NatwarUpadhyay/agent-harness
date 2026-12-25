@@ -1,0 +1,34 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      SCHEDULER_SECRET: local-dev-secret-change-me
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: ./worker
+    environment:
+      APP_URL: http://web:3000
+      SCHEDULER_SECRET: local-dev-secret-change-me
+      SCHEDULER_INTERVAL: 60s
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "9090:9090"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

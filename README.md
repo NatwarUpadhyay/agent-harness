@@ -8,6 +8,10 @@
 
 Live preview: **[harness-flow-control.lovable.app](https://harness-flow-control.lovable.app)**
 
+[![CI](https://github.com/NatwarUpadhyay/agent-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/NatwarUpadhyay/agent-harness/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Go worker](https://img.shields.io/badge/Go-scheduler%20worker-00ADD8?logo=go&logoColor=white)](worker)
+
 </div>
 
 ---
@@ -156,6 +160,23 @@ Public routes: `/login`, `/reset-password`, `/pricing`, `/checkout/success`, `/s
 - **Stripe** for checkout and metered billing (optional)
 - **Zustand** for lightweight UI state
 - **Vitest** + Testing Library for the regression suite
+- **Go scheduler worker** (`worker/`) with a Redis leader lock (optional)
+
+### Architecture
+
+```mermaid
+flowchart LR
+  Browser --> Web[TanStack Start web app\nDockerfile]
+  Web --> Supabase[(Supabase:\nauth, Postgres, RLS)]
+  Web --> AI[Lovable AI gateway]
+  Worker[Go worker\nworker/] -->|POST /api/public/scheduler/tick\nx-scheduler-secret| Web
+  Worker --> Redis[(Redis leader lock)]
+  Worker -->|/healthz /metrics| Ops[Monitoring]
+```
+
+The scheduler tick endpoint is safe to call from anywhere. The worker adds
+two things the web app cannot do alone: retry with backoff, and a Redis leader
+lock so only one replica ticks when several are running.
 
 ---
 
@@ -170,14 +191,16 @@ Then open the local URL Vite prints.
 
 ### Environment
 
-`.env` is managed by Lovable Cloud and uses these variables:
+`.env` is not tracked. Copy `.env.example` to `.env` and fill in your own
+Supabase values (the public anon key is enough for local development):
 
 - `SUPABASE_URL`, `SUPABASE_PROJECT_ID`, `SUPABASE_PUBLISHABLE_KEY`
 - `VITE_SUPABASE_URL`, `VITE_SUPABASE_PROJECT_ID`, `VITE_SUPABASE_PUBLISHABLE_KEY`
 
 Do not edit the `VITE_SUPABASE_*` values by hand. Optional server secrets for paid billing
-(`STRIPE_SECRET_KEY`) and scheduled runs (`x-scheduler-secret`) are set in the deployment
-environment, never in the browser.
+(`STRIPE_SECRET_KEY`) and scheduled runs (`SCHEDULER_SECRET`) are set in the deployment
+environment, never in the browser. Never put a service-role key in a `VITE_` variable.
+See [SECURITY.md](SECURITY.md).
 
 ### Scripts
 
@@ -244,6 +267,32 @@ agent flows.
 
 ---
 
+## Scheduler worker (Go)
+
+`worker/` is a small Go service that calls the signed tick endpoint. It runs
+one tick at a time across replicas with a Redis lock, retries 5xx/429 with
+backoff (500ms, 1s), and exposes `/healthz` and Prometheus `/metrics`.
+
+```sh
+cd worker
+go test ./...
+APP_URL=http://localhost:3000 SCHEDULER_SECRET=dev \
+  REDIS_URL=redis://localhost:6379/0 go run .
+```
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `APP_URL` | required | Base URL of the web app |
+| `SCHEDULER_SECRET` | required | Must match the app's `SCHEDULER_SECRET` |
+| `SCHEDULER_INTERVAL` | `60s` | Time between ticks |
+| `WORKER_PORT` | `9090` | Health and metrics port |
+| `REDIS_URL` | none | Leader lock; in-memory lock if unset (single replica only) |
+| `TICK_TIMEOUT` | `30s` | Timeout per tick attempt |
+
+Metrics: `harness_ticks_total`, `harness_tick_failures_total`,
+`harness_runs_fired_total`, `harness_last_tick_success_timestamp_seconds`,
+`harness_tick_duration_seconds_sum` / `_count`.
+
 ## Deployment notes
 
 - Branch history is connected to Lovable. Do not force push or rewrite pushed commits.
@@ -251,6 +300,12 @@ agent flows.
   Lovable Cloud workflow.
 - LLM calls go through the Lovable AI gateway; keep server keys out of the browser.
 - Run `bun run build` and `bun run test:run` before pushing.
+- Local full stack: `cp .env.example .env`, fill Supabase values, then
+  `docker compose up --build` (web on 3000, worker metrics on 9090, Redis).
+- Azure: `infra/bicep/main.bicep` creates Container Apps (web + worker),
+  Azure Cache for Redis, and Log Analytics. Parameters: `webImage`,
+  `workerImage`, `supabaseUrl`, `supabasePublishableKey`, `schedulerSecret`.
+  Build the images from `Dockerfile` and `worker/Dockerfile`.
 
 ## Next up
 
