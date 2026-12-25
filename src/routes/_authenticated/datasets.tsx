@@ -41,7 +41,7 @@ function relTime(ts: number): string {
   return new Date(ts).toISOString().slice(0, 10);
 }
 
-export type FilterMode = "contains" | "starts" | "ends" | "exact" | "excludes" | "notequal" | "notstarts" | "notends" | "regex" | "notregex" | "empty" | "notempty";
+export type FilterMode = "contains" | "starts" | "ends" | "exact" | "excludes" | "notequal" | "notstarts" | "notends" | "regex" | "notregex" | "empty" | "notempty" | "duplicates" | "unique";
 
 // How the row-count line describes each mode: "Showing 3 of 50 rows <phrase> “acme”".
 export const FILTER_MODE_PHRASE: Record<FilterMode, string> = {
@@ -57,6 +57,8 @@ export const FILTER_MODE_PHRASE: Record<FilterMode, string> = {
   notregex: "not matching the pattern",
   empty: "with an empty value",
   notempty: "with every value filled",
+  duplicates: "with duplicate values",
+  unique: "with unique values",
 };
 
 // How the empty state describes each mode: "No preview rows <verb> “acme”".
@@ -73,7 +75,13 @@ export const FILTER_MODE_VERB: Record<FilterMode, string> = {
   notregex: "avoid the pattern",
   empty: "have an empty value",
   notempty: "have every value filled",
+  duplicates: "have duplicate values",
+  unique: "have unique values",
 };
+
+function isTextlessFilter(mode: FilterMode): boolean {
+  return mode === "empty" || mode === "notempty" || mode === "duplicates" || mode === "unique";
+}
 
 export function filterPatternError(query: string, mode: FilterMode): string | null {
   if ((mode !== "regex" && mode !== "notregex") || query.trim() === "") return null;
@@ -130,6 +138,24 @@ export function withFilteredRows(
       preview: d.preview.filter((row) => scopeCols.every((c) => (row[c] ?? "").trim() !== "")),
     };
   }
+  if (mode === "duplicates" || mode === "unique") {
+    // Structured keys prevent delimiter collisions between cells. Count before
+    // filtering so every occurrence of a duplicate remains visible/exportable.
+    const rowKey = (row: Record<string, string>) => JSON.stringify(
+      scopeCols.map((c) => matchCase ? (row[c] ?? "") : (row[c] ?? "").toLowerCase()),
+    );
+    const counts = new Map<string, number>();
+    for (const row of d.preview) {
+      const key = rowKey(row);
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    return {
+      ...d,
+      preview: d.preview.filter((row) => mode === "duplicates"
+        ? (counts.get(rowKey(row)) ?? 0) > 1
+        : counts.get(rowKey(row)) === 1),
+    };
+  }
   if (q === "") return d;
   if (filterPatternError(q, mode)) return { ...d, preview: [] };
   return {
@@ -173,7 +199,7 @@ export function splitRegexMatches(text: string, pattern: string, matchCase = fal
 
 function highlightMatch(text: string, query: string, matchCase = false, mode: FilterMode = "contains") {
   const q = query.trim();
-  if (q === "" || text === "") return text || "—";
+  if (isTextlessFilter(mode) || q === "" || text === "") return text || "—";
   const mark = (part: string, key = 0) => (
     <mark key={key} className="rounded-sm bg-[color-mix(in_srgb,var(--amber)_18%,transparent)] px-0.5 text-[var(--amber)]">{part}</mark>
   );
@@ -473,7 +499,7 @@ function DatasetsView() {
         const rawFilterMode = localStorage.getItem(`harness:preview:filter-mode:${preview.id}`);
         if (rawFilterMode) {
           const parsedFilterMode: unknown = JSON.parse(rawFilterMode);
-          if (parsedFilterMode === "contains" || parsedFilterMode === "starts" || parsedFilterMode === "ends" || parsedFilterMode === "exact" || parsedFilterMode === "excludes" || parsedFilterMode === "notequal" || parsedFilterMode === "notstarts" || parsedFilterMode === "notends" || parsedFilterMode === "regex" || parsedFilterMode === "notregex" || parsedFilterMode === "empty" || parsedFilterMode === "notempty") {
+          if (parsedFilterMode === "contains" || parsedFilterMode === "starts" || parsedFilterMode === "ends" || parsedFilterMode === "exact" || parsedFilterMode === "excludes" || parsedFilterMode === "notequal" || parsedFilterMode === "notstarts" || parsedFilterMode === "notends" || parsedFilterMode === "regex" || parsedFilterMode === "notregex" || parsedFilterMode === "empty" || parsedFilterMode === "notempty" || parsedFilterMode === "duplicates" || parsedFilterMode === "unique") {
             restoredFilterMode = parsedFilterMode;
           }
         }
@@ -929,8 +955,8 @@ function DatasetsView() {
                         aria-label="Filter preview rows"
                         aria-invalid={patternError !== null}
                         aria-describedby={patternError ? "filter-pattern-error" : undefined}
-                        disabled={filterMode === "empty" || filterMode === "notempty"}
-                        placeholder={filterMode === "empty" || filterMode === "notempty" ? "No text needed for this filter" : "Filter rows… (press /)"}
+                        disabled={isTextlessFilter(filterMode)}
+                        placeholder={isTextlessFilter(filterMode) ? "No text needed for this filter" : "Filter rows… (press /)"}
                         className="h-8 w-[200px] rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] pl-8 pr-2.5 text-[12px] outline-none focus:border-[var(--accent)] disabled:opacity-60"
                       />
                       {patternError && (
@@ -1021,6 +1047,10 @@ function DatasetsView() {
                           ? "Keep rows with a blank, whitespace-only, or missing value; no filter text is needed"
                           : filterMode === "notempty"
                             ? "Keep rows where every cell has a value; no filter text is needed"
+                          : filterMode === "duplicates"
+                            ? "Keep every occurrence of repeated values in the preview; column scope and case sensitivity apply"
+                          : filterMode === "unique"
+                            ? "Keep values occurring exactly once in the preview; column scope and case sensitivity apply"
                           : filterMode === "contains"
                           ? "Match the filter text anywhere inside a cell value"
                           : filterMode === "starts"
@@ -1055,6 +1085,8 @@ function DatasetsView() {
                       <option value="notregex">Doesn&apos;t match pattern</option>
                       <option value="empty">Is empty</option>
                       <option value="notempty">Is not empty</option>
+                      <option value="duplicates">Duplicate rows</option>
+                      <option value="unique">Unique rows</option>
                     </select>
                     <button
                       type="button"
@@ -1184,7 +1216,7 @@ function DatasetsView() {
                         </>
                       )}
                     </div>
-                    {(rowQuery !== "" || filterMode === "empty" || filterMode === "notempty" || sortCol !== null) && (
+                    {(rowQuery !== "" || isTextlessFilter(filterMode) || sortCol !== null) && (
                       <button
 onClick={() => { setRowQuery(""); setFilterCol("all"); setFilterMode("contains"); setSortCol(null); setSortDir("asc"); setWrapText(false); setMatchCase(false); persistViewFilter(preview.id, ""); persistViewFilterCol(preview.id, "all"); persistFilterMode(preview.id, "contains"); persistViewSort(preview.id, null, "asc"); persistWrapText(preview.id, false); persistMatchCase(preview.id, false); const next = new Set<string>(); setHiddenCols(next); persistHiddenCols(preview.id, next); setColOrder([]); persistColOrder(preview.id, []); }}
                         className="h-8 px-2.5 rounded-md border border-[var(--border-subtle)] text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -1347,7 +1379,7 @@ onClick={() => { setRowQuery(""); setFilterCol("all"); setFilterMode("contains")
                       <div className="text-[11px] text-[var(--text-muted)] font-mono-tabular mb-2 flex items-center gap-3 flex-wrap">
                         <span>
                           Showing {visibleRows.length} of {preview.preview.length} preview rows
-                          {(rq !== "" || filterMode === "empty" || filterMode === "notempty") && (filterMode === "empty" || filterMode === "notempty"
+                          {(rq !== "" || isTextlessFilter(filterMode)) && (isTextlessFilter(filterMode)
                             ? ` ${FILTER_MODE_PHRASE[filterMode]}${filterCol !== "all" ? ` in ${filterCol}` : ""}`
                             : ` ${FILTER_MODE_PHRASE[filterMode]} “${rowQuery.trim()}”${filterCol !== "all" ? ` in ${filterCol}` : ""}${matchCase ? " (case-sensitive)" : ""}`)}
                         </span>
@@ -1518,7 +1550,7 @@ onClick={() => { setRowQuery(""); setFilterCol("all"); setFilterMode("contains")
                                 >
                                   {patternError
                                     ? "No rows displayed until the pattern is valid."
-                                    : filterMode === "empty" || filterMode === "notempty"
+                                    : isTextlessFilter(filterMode)
                                       ? `No preview rows ${FILTER_MODE_VERB[filterMode]}${filterCol !== "all" ? ` in ${filterCol}` : ""}.`
                                       : `No preview rows ${FILTER_MODE_VERB[filterMode]} “${rowQuery.trim()}”${filterCol !== "all" ? ` in ${filterCol}` : ""}.`}{" "}
                                   <button
@@ -1534,11 +1566,11 @@ onClick={() => { setRowQuery(""); setFilterCol("all"); setFilterMode("contains")
                           </tbody>
                         </table>
                       </div>
-                      {(rq !== "" || filterMode === "empty" || filterMode === "notempty") && (
+                      {(rq !== "" || isTextlessFilter(filterMode)) && (
                         <div className="mt-2 text-[10px] text-[var(--text-muted)]">
                           {visibleRows.length} of {preview.preview.length} preview rows {FILTER_MODE_PHRASE[filterMode]}
-                          {filterMode !== "empty" && filterMode !== "notempty" && ` “${rowQuery.trim()}”`}
-                          {filterCol !== "all" ? ` in ${filterCol}` : ""}{matchCase && filterMode !== "empty" && filterMode !== "notempty" ? " (case-sensitive)" : ""}.
+                          {!isTextlessFilter(filterMode) && ` “${rowQuery.trim()}”`}
+                          {filterCol !== "all" ? ` in ${filterCol}` : ""}{matchCase && !isTextlessFilter(filterMode) ? " (case-sensitive)" : ""}.
                         </div>
                       )}
                     </>

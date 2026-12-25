@@ -48,8 +48,12 @@ invitations, workspace sharing, and the pricing page are wired end to end. Works
 integrations) is stored in the cloud with workspace (`owner_id`) scoping, so teammates
 see the same resources across sessions and devices.
 
-- **Test suite:** 23 files / 186 tests, plus a clean TypeScript check and production build.
-- **Phase 117 (latest):** the dataset preview filter gains an **Is not empty** mode — the
+- **Test suite:** 24 files / 190 tests, plus a clean TypeScript check and production build.
+- **Phase 118 (latest):** **Duplicate rows** and **Unique rows** filters help inspect
+  data quality within the stored preview. Compare all columns or a single column,
+  with optional case sensitivity. Duplicate mode retains every repeated occurrence;
+  unique mode retains values occurring exactly once. Copies and exports stay aligned.
+- **Phase 117:** the dataset preview filter gains an **Is not empty** mode — the
   mirror of **Is empty** — keeping only rows whose cells all have a value, across every
   column or just the one you pick. Copies and exports use the same rows.
 - **Phase 116:** the dataset preview filter has an **Is empty** mode that finds
@@ -90,7 +94,7 @@ The published build is at **[harness-flow-control.lovable.app](https://harness-f
   parsing, column detection, a ~50-row preview, and curated seed corpora.
 - **Dataset preview workbench** — a full data grid: row filter with match modes
   (contains / starts with / ends with / exact / doesn't contain / doesn't equal / matches
-  pattern / doesn't match pattern / is empty), single-column scope, case sensitivity,
+  pattern / doesn't match pattern / is empty / is not empty / duplicate rows / unique rows), single-column scope, case sensitivity,
   recent-filter history, amber match highlighting, sortable columns, row numbers, sticky
   headers, wrap text, column show/hide/reorder, row selection (checkboxes, shift-click
   ranges, Ctrl/⌘+A), and copy/export of visible or selected rows as JSON, CSV, or
@@ -187,7 +191,7 @@ environment, never in the browser.
 
 ### Tests
 
-The Vitest + Testing Library suite (23 files / 186 tests) covers the main interactive
+The Vitest + Testing Library suite (24 files / 190 tests) covers the main interactive
 surfaces and pure logic: harness canvas, dashboard, header/sidebar, evaluations, agents,
 projects, login, dataset filtering, usage math, retry logic, SLOs, billing, anomaly
 detection, spend attribution, remediation policy/teams/analytics, cost remediation, burn

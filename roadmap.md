@@ -1,6 +1,6 @@
 # Next update
 
-- [x] Phase 117: add an "Is not empty" dataset preview filter that keeps only rows with every cell filled; keep table and exports aligned.
-- [x] Update README phase notes and regression counts.
-- [x] Verify the signed-in preview, 186 tests, type check, and production build.
-- [x] Commit and publish.
+- [x] Phase 118: duplicate and unique-row filters scoped to preview columns, with aligned copies/exports.
+- [x] Refresh README release notes and add regression coverage.
+- [x] Verify 190 tests, the successful build check, and signed-in preview including JSON export, case sensitivity, persistence, and reset.
+- [x] Commit the update for repository sync.
